@@ -16,7 +16,7 @@
 - Mood: You're sad? Happy? Or just something in between?
 - Effects: You look better with particles around you
 - Kiss, Hug, Like: Valentines without this? Imagine
-- PlaceholdersAPI: You can use Valentines stats everywhere
+- PlaceholderAPI: You can use Valentines stats everywhere
 - More features: Let's download it to see it's full potential
 
 ---
@@ -46,7 +46,7 @@
 | `%valentines_likes_given%`                 | How many likes the player gave to others                                                         |
 | `%valentines_total_received%`              | Total received interactions (hugs + kisses + likes)                                              |
 | `%valentines_total_given%`                 | Total given interactions (hugs + kisses + likes)                                                 |
-| `%valentines_total_score%`                 | Player's total score                                                                             |
+| `%valentines_total_score%`                 | Sum of the player's received hugs, kisses, and likes                                             |
 | `%valentines_mood%`                        | Localized/formatted mood text (e.g. `Very Good`)                                                 |
 | `%valentines_mood_raw%`                    | Raw saved mood key (e.g. `very-good`)                                                            |
 | `%valentines_is_married%`                  | `true` if player is currently married, otherwise `false`                                         |
@@ -65,8 +65,11 @@
 | `%valentines_top_name_<position>%`         | Player name at leaderboard position `1-100`                                                      |
 | `%valentines_top_score_<position>%`        | Total score at leaderboard position `1-100`                                                      |
 | `%valentines_top_hugs_<position>%`         | Received hugs at leaderboard position `1-100`                                                    |
+| `%valentines_top_hugs_received_<position>%` | Alias for received hugs at leaderboard position `1-100`                                         |
 | `%valentines_top_kisses_<position>%`       | Received kisses at leaderboard position `1-100`                                                  |
+| `%valentines_top_kisses_received_<position>%` | Alias for received kisses at leaderboard position `1-100`                                      |
 | `%valentines_top_likes_<position>%`        | Received likes at leaderboard position `1-100`                                                   |
+| `%valentines_top_likes_received_<position>%` | Alias for received likes at leaderboard position `1-100`                                        |
 | `%valentines_top_hugs_given_<position>%`   | Given hugs at leaderboard position `1-100`                                                       |
 | `%valentines_top_kisses_given_<position>%` | Given kisses at leaderboard position `1-100`                                                     |
 | `%valentines_top_likes_given_<position>%`  | Given likes at leaderboard position `1-100`                                                      |
@@ -90,6 +93,8 @@
 | `married_365_days`    |
 | `married_2_years`     |
 | `first_mood_set`      |
+| `make_a_friend`       |
+| `friends_for_3_months` |
 
 ### TOP Values
 
@@ -103,9 +108,9 @@ Format:
 
 * `name`
 * `score`
-* `hugs`
-* `kisses`
-* `likes`
+* `hugs` or `hugs_received`
+* `kisses` or `kisses_received`
+* `likes` or `likes_received`
 * `hugs_given`
 * `kisses_given`
 * `likes_given`
@@ -128,14 +133,14 @@ Section "**Gallery**"
   <summary><strong>config.yml</strong></summary>
 
 ```yaml
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                      VALENTINES PLUGIN CONFIG                      ║
-# ║                        Updated: Nov 7, 2026                        ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                      VALENTINES PLUGIN CONFIG                      |
+# |                        Updated: Dec 5, 2026                        |
+# +--------------------------------------------------------------------+
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                                CHAT                                ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                                CHAT                                |
+# +--------------------------------------------------------------------+
 
 # Plugin prefix
 Prefix: "&d&lValentines &7»&r "
@@ -149,9 +154,9 @@ words:
   - "valentines"
   - "heart"
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                      PARTICLE EFFECT SETTINGS                      ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                      PARTICLE EFFECT SETTINGS                      |
+# +--------------------------------------------------------------------+
 
 effect:
   enabled: true
@@ -176,9 +181,9 @@ kiss-effect: true
 hug-effect: true
 marriage-effect: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                           WORLD SETTINGS                           ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                           WORLD SETTINGS                           |
+# +--------------------------------------------------------------------+
 
 # List of worlds where the plugin features are active
 enabled-worlds:
@@ -186,9 +191,9 @@ enabled-worlds:
   - "world_nether"
   - "world_the_end"
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                          COOLDOWN SETTINGS                         ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                          COOLDOWN SETTINGS                         |
+# +--------------------------------------------------------------------+
 
 # Cooldowns for each action (in seconds)
 cooldowns:
@@ -196,9 +201,13 @@ cooldowns:
   kiss: 60
   like: 240
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                      MARRIAGE SYSTEM SETTINGS                      ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# Maximum distance for hugs, kisses, and likes, in blocks
+interactions:
+  max-distance: 8.0
+
+# +--------------------------------------------------------------------+
+# |                      MARRIAGE SYSTEM SETTINGS                      |
+# +--------------------------------------------------------------------+
 
 marriage:
   # How long a marriage proposal stays valid (in seconds)
@@ -207,15 +216,18 @@ marriage:
   # Cooldown between sending marriage proposals (in seconds)
   proposal-cooldown: 30
 
+  # How long a divorce confirmation remains valid (in seconds)
+  divorce-confirmation-timeout: 30
+
   # If false, proposals are instantly accepted
   require-confirmation: true
 
   # Broadcast marriage announcements to the entire server
   announcement: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                    ANNIVERSARY SYSTEM SETTINGS                     ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                    ANNIVERSARY SYSTEM SETTINGS                     |
+# +--------------------------------------------------------------------+
 
 anniversary:
   enabled: true
@@ -226,24 +238,24 @@ anniversary:
     - "world"
   check-interval: 300
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                        LEADERBOARD SETTINGS                        ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                        LEADERBOARD SETTINGS                        |
+# +--------------------------------------------------------------------+
 
 leaderboard:
   # Enable the love leaderboard showing top players by hugs/kisses/likes
   enabled: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                           DATA MANAGEMENT                          ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                           DATA MANAGEMENT                          |
+# +--------------------------------------------------------------------+
 
 # How often to automatically save all player data to disk (in minutes)
 auto-save: 30
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                         ACHIEVEMENT SYSTEM                         ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                         ACHIEVEMENT SYSTEM                         |
+# +--------------------------------------------------------------------+
 
 achievements:
   enabled: true
@@ -254,35 +266,36 @@ achievements:
   # Uses Minecraft's UI_TOAST_CHALLENGE_COMPLETE sound when unlocked
   sound-enabled: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                       PLACEHOLDERAPI SETTINGS                      ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                       PLACEHOLDERAPI SETTINGS                      |
+# +--------------------------------------------------------------------+
 
 placeholderapi:
   # Registers %valentines_*% placeholders when PlaceholderAPI is installed
   enabled: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                      VERSION CHECKER SETTINGS                      ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                      VERSION CHECKER SETTINGS                      |
+# +--------------------------------------------------------------------+
 
-config-version: "3.0.0"
+config-version: "3.0.0-EarlyAccess.3"
 version-checker:
+  # Checks the Valentines project on Modrinth for newer versions
   enabled: true
   check-on-startup: true
   minimum-interval-seconds: 600
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                          FRIENDS SETTINGS                          ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                          FRIENDS SETTINGS                          |
+# +--------------------------------------------------------------------+
 
 friends:
   # Messaging when your friends join/leave the server
   join-leave-notifications: true
 
-# ╔════════════════════════════════════════════════════════════════════╗
-# ║                            GUI SETTINGS                            ║
-# ╚════════════════════════════════════════════════════════════════════╝
+# +--------------------------------------------------------------------+
+# |                            GUI SETTINGS                            |
+# +--------------------------------------------------------------------+
 
 gui:
   background:
@@ -311,10 +324,18 @@ gui:
 plugin:
   reload: "&aValentines plugin has been reloaded successfully!"
 
+update:
+  available: "&e&lUpdate Available!"
+  current: "&fCurrent version: &c{version}"
+  latest: "&fLatest version: &a{version}"
+  download: "&fDownload: &b{url}"
+
 general:
   no-permission: "&cYou don't have permission to use this command!"
+  players-only: "&cThis command can only be used by players!"
   player-offline: "&cThat player is not online right now!"
   cooldown: "&cYou can use &d{command}&c again in &d{time}&c seconds!"
+  usage: "&cUsage: {usage}"
 
 hug:
   sent: "&fYou gave &d{player} &fa hug!"
@@ -344,10 +365,22 @@ marry:
   decline-receiver: "&cYou declined &d{player}'s &cproposal."
   announcement: "&d{player1} &fand &d{player2} &fjust got married! &d Congratulations!"
   divorce-announcement: "&c{player1} &fand &c{player2} &fhave divorced."
+  divorce-success: "&eYou are now divorced."
+  divorce-partner: "&e{player} has divorced you."
+  not-married: "&cYou are not currently married."
+  divorce-confirmation: "&cDivorce from your partner? Type &e{confirm}&c to confirm or &7{cancel}&c to cancel."
+  divorce-confirmation-expired: "&cThere is no active divorce confirmation. Run /divorce to begin."
+  divorce-cancelled: "&aDivorce cancelled."
   chat-propose-prompt: "&fType the name of the player you want to propose to."
   chat-propose-not-found: "&cPlayer &d{player} &cis not online!"
   requests-disabled: "&d{player} &cis not accepting marriage requests."
   active-proposal: "&cYou or that player already have an active marriage proposal."
+
+interactions:
+  self: "&cYou cannot interact with yourself."
+  different-world: "&cYou and that player must be in the same world."
+  too-far: "&cThat player must be within {distance} blocks."
+  consent-denied: "&d{player} &cis not accepting hugs, kisses, or likes."
 
 anniversary:
   global-announcement: "&d&5ANNIVERSARY CELEBRATION! &d{player1} &fand &d{player2} &fcelebrate &d{years} &fyear(s) of marriage!"
@@ -459,6 +492,38 @@ gui:
     - "&7Click to change your mood"
 
   leaderboard-entry-title: "&a{rank} &d{player}"
+  leaderboard-entry-lore:
+    - "&fTotal Love Score: &d{score}"
+    - "&fHugs: &d{hugs}"
+    - "&fKisses: &d{kisses}"
+    - "&fLikes: &d{likes}"
+  own-profile-title: "&d{player}'s Profile"
+  own-profile-lore:
+    - "&fTotal Score: &d{score}"
+    - "&fHugs Given: &d{hugs}"
+    - "&fKisses Given: &d{kisses}"
+    - "&fLikes Given: &d{likes}"
+    - "&fAge: &d{age}"
+  profile-head-title: "&d{player}'s Profile"
+  profile-lore:
+    - "&fTotal Score: &d{score}"
+    - "&fHugs: &d{hugs}"
+    - "&fKisses: &d{kisses}"
+    - "&fLikes: &d{likes}"
+    - "&fAge: &d{age}"
+    - "&fAccount Type: &d{account-type}"
+  profile-mood-title: "&d{player}'s Mood"
+  profile-mood-lore:
+    - "&fCurrent mood: {mood}"
+  age-not-set: "Not set"
+  age-hidden: "Hidden"
+  close-title: "&cClose"
+  close-lore:
+    - "&7Close this menu"
+  previous-page: "&ePrevious Page"
+  next-page: "&eNext Page"
+  page-lore:
+    - "&7Go to page {page}"
 
   marriage-couple-title: "&d{player1} &f♥ &d{player2}"
   marriage-couple-lore:
@@ -509,6 +574,50 @@ gui:
   effect-rainbow: "&dRainbow Effect"
   effect-selected: "&aSelected"
   effect-disabled: "&cDisabled"
+  effect-heart-lore:
+    - "&7Classic heart particles"
+  effect-spiral-lore:
+    - "&7Ascending spiral effect"
+  effect-rainbow-lore:
+    - "&7Colorful rainbow particles"
+  effect-floating: "&dFloating Hearts"
+  effect-floating-lore:
+    - "&7Hearts orbiting around you"
+  effect-halo: "&dHalo"
+  effect-halo-lore:
+    - "&7Rotating ring above head"
+  effect-petals: "&dPetals"
+  effect-petals-lore:
+    - "&7Gently falling pink petals"
+  effect-aurora: "&dAurora"
+  effect-aurora-lore:
+    - "&7Animated colorful ribbon"
+  effects-enabled: "&aEffects Enabled"
+  effects-disabled: "&cEffects Disabled"
+  effects-toggle-lore:
+    - "&7Click to toggle"
+  achievement-unlocked-mark: "&a✔ "
+  achievement-locked-mark: "&7✘ "
+  achievement-unlocked: "&aUnlocked!"
+  achievement-locked: "&7Locked"
+  achievement-entry-lore:
+    - "&f{description}"
+    - ""
+    - "{status}"
+  achievement-progress-title: "&d&lAchievement Progress"
+  achievement-progress-lore:
+    - "&fUnlocked: &d{unlocked}&f/&d{total}"
+    - "&fProgress: &d{progress}%"
+  mood-display-very-good: "&a😄 Very Good"
+  mood-display-good: "&e😊 Good"
+  mood-display-neutral: "&f😐 Neutral"
+  mood-display-bad: "&c😞 Bad"
+  mood-display-very-bad: "&4😢 Very Bad"
+  mood-display-unknown: "&7❓ Unknown"
+  account-premium: "Premium"
+  account-offline: "Non-Premium/Offline"
+  age-adjust-lore:
+    - "&fCurrent: &d{age}"
 
   age-title: "&dProfile Age"
   age-lore:
@@ -528,6 +637,10 @@ gui:
   friend-requests-toggle-lore:
     - "&fCurrent: &d{state}"
     - "&7Click to toggle"
+  interaction-consent-title: "&dSocial Interactions"
+  interaction-consent-lore:
+    - "&fCurrent: &d{state}"
+    - "&7Click to toggle hugs, kisses, and likes"
   friend-chat-add-title: "&aAdd Friend (Chat)"
   friend-chat-add-lore:
     - "&fClick and type a player's name in chat"
@@ -549,6 +662,9 @@ gui:
   friend-deny-title: "&cDeny Request"
   friend-deny-lore:
     - "&fDecline &d{player}'s &ffriend request"
+  friend-cancel-title: "&eCancel Friend Request"
+  friend-cancel-lore:
+    - "&fCancel your pending request to &d{player}"
   friend-remove-title: "&cRemove Friend"
   friend-remove-lore:
     - "&fRemove &d{player} &ffrom your friends"
@@ -556,6 +672,7 @@ gui:
   back-button: "&c⬅ Back"
 
 achievements:
+  disabled: "&cAchievements are disabled on this server."
   unlocked: "&a&Achievement Unlocked! &d{achievement}"
   broadcast: "&d{player} &fhas unlocked the achievement: &d{achievement}&f!"
 
@@ -622,6 +739,9 @@ friends:
   accept-notify: "&d{player} &aaccepted your friend request."
   request-denied: "&cFriend request denied."
   request-denied-notify: "&d{player} &cdeclined your friend request."
+  request-cancelled: "&eYour friend request was cancelled."
+  request-cancelled-notify: "&d{player} &ecancelled their friend request."
+  cancel-not-pending: "&cYou don't have an outgoing request to cancel."
   no-pending: "&cYou don't have a pending request from this player."
   not-friends: "&cYou are not friends with this player."
   removed: "&eYou removed &d{player} &efrom your friends."
@@ -639,4 +759,6 @@ age:
 ```
 </details>
 
-Description updated on November 7, 2026 with version 3.0.0-EarlyAccess.1. Developed by Wejkey under Lokahst Project.
+---
+
+Developed by Wejkey. Description updated on **December 5, 2026** with version **3.0.0-EarlyAccess.3**.
