@@ -23,108 +23,93 @@
 
 ## Commands & Permissions
 
-| Command       | Alias | Description                 | Permission           |
-|---------------|-------|---------------------|--------------------|
-| `/valentines` | `/vgui`, `/val` | Opens main GUI | `valentines.use`  |
-| `/vreload` | - | Reloads configuration | `valentines.reload`  |
+| Command | Alias | Description | Permission |
+| --- | --- | --- | --- |
+| `/valentines` | `/val`, `/vgui` | Open the main GUI | `valentines.use` |
+| `/vreload` | - | Reload the plugin configuration and managers | `valentines.reload` |
+| `/vdivorce` | `/divorce` | Begin or manage divorce confirmation | `valentines.divorce` |
+
+Use `/divorce` to start, `/divorce confirm` to confirm, or `/divorce cancel` to cancel.
+
+| Permission | Description |
+| --- | --- |
+| `valentines.marry` | Send marriage proposals |
+| `valentines.effect` | Use particle effects |
+| `valentines.interactions.receive` | Receive hugs, kisses, and likes |
+| `valentines.friends.use` | Use friend-list and request controls |
+| `valentines.friends.add` | Send friend requests |
+| `valentines.friends.*` | Grant all friend permissions |
 
 ---
 
 ## Placeholders
 
-| Placeholder                                | Meaning                                                                                          |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `%valentines_name%`                        | Player name from Valentines data                                                                 |
-| `%valentines_hugs%`                        | How many hugs the player received                                                                |
-| `%valentines_hugs_received%`               | How many hugs the player received                                                                |
-| `%valentines_kisses%`                      | How many kisses the player received                                                              |
-| `%valentines_kisses_received%`             | How many kisses the player received                                                              |
-| `%valentines_likes%`                       | How many likes the player received                                                               |
-| `%valentines_likes_received%`              | How many likes the player received                                                               |
-| `%valentines_hugs_given%`                  | How many hugs the player gave to others                                                          |
-| `%valentines_kisses_given%`                | How many kisses the player gave to others                                                        |
-| `%valentines_likes_given%`                 | How many likes the player gave to others                                                         |
-| `%valentines_total_received%`              | Total received interactions (hugs + kisses + likes)                                              |
-| `%valentines_total_given%`                 | Total given interactions (hugs + kisses + likes)                                                 |
-| `%valentines_total_score%`                 | Sum of the player's received hugs, kisses, and likes                                             |
-| `%valentines_mood%`                        | Localized/formatted mood text (e.g. `Very Good`)                                                 |
-| `%valentines_mood_raw%`                    | Raw saved mood key (e.g. `very-good`)                                                            |
-| `%valentines_is_married%`                  | `true` if player is currently married, otherwise `false`                                         |
-| `%valentines_partner%`                     | Partner name if married; otherwise `None`                                                        |
-| `%valentines_days_married%`                | Number of days since marriage date                                                               |
-| `%valentines_relationship_status%`         | `single`, `engaged`, or `married`                                                                |
-| `%valentines_is_engaged%`                  | `true` if player has an active engagement                                                        |
-| `%valentines_engaged_with%`                | The other player in the active engagement; otherwise `None`                                      |
-| `%valentines_engagement_days%`             | Days elapsed since engagement started                                                            |
-| `%valentines_engagement_hours%`            | Hours elapsed since engagement started                                                           |
-| `%valentines_achievements_unlocked%`       | Number of achievements unlocked by the player                                                    |
-| `%valentines_achievements_total%`          | Total number of achievements available                                                           |
-| `%valentines_achievements_remaining%`      | Number of locked achievements                                                                    |
-| `%valentines_achievements_progress%`       | Achievement completion percentage (e.g. `46.7`)                                                  |
-| `%valentines_has_achievement_<key>%`       | Returns `true` or `false` depending on whether the player has unlocked the specified achievement |
-| `%valentines_top_name_<position>%`         | Player name at leaderboard position `1-100`                                                      |
-| `%valentines_top_score_<position>%`        | Total score at leaderboard position `1-100`                                                      |
-| `%valentines_top_hugs_<position>%`         | Received hugs at leaderboard position `1-100`                                                    |
-| `%valentines_top_hugs_received_<position>%` | Alias for received hugs at leaderboard position `1-100`                                         |
-| `%valentines_top_kisses_<position>%`       | Received kisses at leaderboard position `1-100`                                                  |
-| `%valentines_top_kisses_received_<position>%` | Alias for received kisses at leaderboard position `1-100`                                      |
-| `%valentines_top_likes_<position>%`        | Received likes at leaderboard position `1-100`                                                   |
-| `%valentines_top_likes_received_<position>%` | Alias for received likes at leaderboard position `1-100`                                        |
-| `%valentines_top_hugs_given_<position>%`   | Given hugs at leaderboard position `1-100`                                                       |
-| `%valentines_top_kisses_given_<position>%` | Given kisses at leaderboard position `1-100`                                                     |
-| `%valentines_top_likes_given_<position>%`  | Given likes at leaderboard position `1-100`                                                      |
+| Placeholder | Meaning |
+| --- | --- |
+| `%valentines_name%` | Player name saved in Valentines data |
+| `%valentines_hugs%`, `%valentines_hugs_received%` | Hugs received |
+| `%valentines_kisses%`, `%valentines_kisses_received%` | Kisses received |
+| `%valentines_likes%`, `%valentines_likes_received%` | Likes received |
+| `%valentines_hugs_given%` | Hugs given |
+| `%valentines_kisses_given%` | Kisses given |
+| `%valentines_likes_given%` | Likes given |
+| `%valentines_total_received%` | Total hugs, kisses, and likes received |
+| `%valentines_total_given%` | Total hugs, kisses, and likes given |
+| `%valentines_total_score%` | Total received interaction score |
+| `%valentines_mood%` | Formatted mood text |
+| `%valentines_mood_raw%` | Saved mood key, such as `very-good` |
+| `%valentines_is_married%` | `true` if married; otherwise `false` |
+| `%valentines_partner%` | Partner name; `None` if not married |
+| `%valentines_days_married%` | Days since marriage; `0` if not married |
+| `%valentines_relationship_status%` | `single`, `engaged`, or `married` (`engaged` means a proposal is pending) |
+| `%valentines_is_engaged%` | `true` if a marriage proposal is pending |
+| `%valentines_engaged_with%` | Other player in the pending proposal; `None` if there is none |
+| `%valentines_engagement_days%` | Days since the pending proposal was sent |
+| `%valentines_engagement_hours%` | Hours since the pending proposal was sent |
+| `%valentines_achievements_unlocked%` | Number of achievements unlocked |
+| `%valentines_achievements_total%` | Total achievements available |
+| `%valentines_achievements_remaining%` | Number of achievements still locked |
+| `%valentines_achievements_progress%` | Completion percentage, for example `46.7` |
+| `%valentines_has_achievement_<key>%` | `true` or `false` for the specified achievement key |
+
+### Leaderboard Placeholders
+
+Use `%valentines_top_<type>_<position>%` with a position from `1` to `100`.
+
+| Type | Meaning |
+| --- | --- |
+| `name` | Player name at that rank |
+| `score` | Total received interaction score |
+| `hugs` or `hugs_received` | Received hugs |
+| `kisses` or `kisses_received` | Received kisses |
+| `likes` or `likes_received` | Received likes |
+| `hugs_given` | Given hugs |
+| `kisses_given` | Given kisses |
+| `likes_given` | Given likes |
+
+Examples: `%valentines_top_name_1%`, `%valentines_top_score_10%`, `%valentines_top_hugs_given_3%`.
 
 ### Achievement Keys
 
-| Key                   |
-| --------------------- |
+| Key |
+| --- |
 | `first_kiss_received` |
-| `first_hug_received`  |
+| `first_hug_received` |
 | `first_like_received` |
-| `first_kiss_given`    |
-| `first_hug_given`     |
-| `first_like_given`    |
-| `reach_10_kisses`     |
-| `reach_10_hugs`       |
-| `reach_10_likes`      |
-| `marriage`            |
-| `divorce`             |
-| `married_30_days`     |
-| `married_365_days`    |
-| `married_2_years`     |
-| `first_mood_set`      |
-| `make_a_friend`       |
+| `first_kiss_given` |
+| `first_hug_given` |
+| `first_like_given` |
+| `reach_10_kisses` |
+| `reach_10_hugs` |
+| `reach_10_likes` |
+| `marriage` |
+| `divorce` |
+| `married_30_days` |
+| `married_365_days` |
+| `married_2_years` |
+| `first_mood_set` |
+| `make_a_friend` |
 | `friends_for_3_months` |
-
-### TOP Values
-
-Format:
-
-```text
-%valentines_top_<type>_<position>%
-```
-
-**Types**
-
-* `name`
-* `score`
-* `hugs` or `hugs_received`
-* `kisses` or `kisses_received`
-* `likes` or `likes_received`
-* `hugs_given`
-* `kisses_given`
-* `likes_given`
-
-**Positions**
-
-* `1` to `100`
-
-
----
-
-## Images / Screenshots
-
-Section "**Gallery**"
 
 ---
 
