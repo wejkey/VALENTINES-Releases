@@ -135,7 +135,7 @@ Section "**Gallery**"
 ```yaml
 # +--------------------------------------------------------------------+
 # |                      VALENTINES PLUGIN CONFIG                      |
-# |                        Updated: Dec 5, 2026                        |
+# |                        Updated: Dec 6, 2026                        |
 # +--------------------------------------------------------------------+
 
 # +--------------------------------------------------------------------+
@@ -145,7 +145,7 @@ Section "**Gallery**"
 # Plugin prefix
 Prefix: "&d&lValentines &7»&r "
 
-# Allows changing "words" with "symbol"
+# Allows replacing words with symbols
 symbol-change: true
 symbol-color: "&c"
 symbol: "♥"
@@ -250,7 +250,7 @@ leaderboard:
 # |                           DATA MANAGEMENT                          |
 # +--------------------------------------------------------------------+
 
-# How often to automatically save all player data to disk (in minutes)
+# In minutes
 auto-save: 30
 
 # +--------------------------------------------------------------------+
@@ -271,16 +271,15 @@ achievements:
 # +--------------------------------------------------------------------+
 
 placeholderapi:
-  # Registers %valentines_*% placeholders when PlaceholderAPI is installed
+  # Allows placeholders when PAPI installed
   enabled: true
 
 # +--------------------------------------------------------------------+
 # |                      VERSION CHECKER SETTINGS                      |
 # +--------------------------------------------------------------------+
 
-config-version: "3.0.0-EarlyAccess.3"
+config-version: "3.0.0"
 version-checker:
-  # Checks the Valentines project on Modrinth for newer versions
   enabled: true
   check-on-startup: true
   minimum-interval-seconds: 600
@@ -290,7 +289,7 @@ version-checker:
 # +--------------------------------------------------------------------+
 
 friends:
-  # Messaging when your friends join/leave the server
+  # Messaging when your friends join/leave
   join-leave-notifications: true
 
 # +--------------------------------------------------------------------+
@@ -334,6 +333,7 @@ general:
   no-permission: "&cYou don't have permission to use this command!"
   players-only: "&cThis command can only be used by players!"
   player-offline: "&cThat player is not online right now!"
+  disabled-world: "&cThis feature is disabled in this world."
   cooldown: "&cYou can use &d{command}&c again in &d{time}&c seconds!"
   usage: "&cUsage: {usage}"
 
@@ -573,7 +573,6 @@ gui:
   effect-heart: "&dHeart Effect"
   effect-rainbow: "&dRainbow Effect"
   effect-selected: "&aSelected"
-  effect-disabled: "&cDisabled"
   effect-heart-lore:
     - "&7Classic heart particles"
   effect-spiral-lore:
@@ -761,4 +760,4 @@ age:
 
 ---
 
-Developed by Wejkey. Description updated on **December 5, 2026** with version **3.0.0-EarlyAccess.3**.
+Developed by Wejkey. Description updated on **December 6, 2026** with version **3.0.0**. [Support Server](https://discord.com/invite/czN4scgFjh)
