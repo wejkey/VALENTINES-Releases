@@ -1,7 +1,5 @@
 # Valentines
 
----
-
 **Original Valentines plugin. Everything in one.**  
 *Let your players be together!*
 
@@ -743,6 +741,11 @@ age:
 ```
 </details>
 
+## Links
+
+- [GitHub](https://github.com/wejkey)
+- [Discord](https://discord.com/invite/czN4scgFjh)
+
 ---
 
-Developed by Wejkey. Description updated on **December 6, 2026** with version **3.0.0**. [Support Server](https://discord.com/invite/czN4scgFjh)
+Developed by Wejkey. Description updated on **December 6, 2026** with version **3.0.0**.
